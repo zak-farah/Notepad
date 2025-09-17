@@ -4,6 +4,7 @@
 #include <QFile>
 #include <QTextStream>
 #include <QMessageBox>
+  #include <QRegularExpression>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -17,6 +18,9 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->actionOpen, &QAction::triggered, this, &MainWindow::openFile);
     connect(ui->actionSave, &QAction::triggered, this, &MainWindow::saveFile);
     connect(ui->actionExit, &QAction::triggered, this, &MainWindow::exitApp);
+    connect(ui->textEdit, &QTextEdit::textChanged, this, &MainWindow::updateWordCount);
+    statusBar()->showMessage("Ready");
+
 }
 
 MainWindow::~MainWindow()
@@ -73,4 +77,18 @@ void MainWindow::saveFile()
 void MainWindow::exitApp()
 {
     QApplication::quit();
+}
+
+void MainWindow::updateWordCount()
+{
+    QString text = ui->textEdit->toPlainText();
+
+    // Count words by splitting on whitespace
+    int wordCount = text.split(QRegularExpression("(\\s|\\n|\\r)+"), Qt::SkipEmptyParts).count();
+
+    // Count characters
+    int charCount = text.length();
+
+    // Show in status bar
+    statusBar()->showMessage(QString("Words: %1 | Characters: %2").arg(wordCount).arg(charCount));
 }

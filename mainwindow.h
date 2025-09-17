@@ -20,6 +20,7 @@ private slots:
     void openFile();
     void saveFile();
     void exitApp();
+    void updateWordCount();
 
 private:
     Ui::MainWindow *ui;
